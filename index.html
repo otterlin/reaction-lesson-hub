@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中自然 4-1 反應時間測定｜公開授課資料入口網 × 線上議課建議表</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: rgba(30, 41, 59, 0.88);
+      --border: rgba(148, 163, 184, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --amber: #facc15;
+      --purple: #c084fc;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172554 0%, #0b1120 65%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 58, 138, 0.55));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-text { flex: 1; min-width: 260px; }
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 { font-size: clamp(1.45rem, 3vw, 2.05rem); font-weight: 900; color: #ffffff; margin-bottom: 6px; }
+    .hero p { font-size: 0.94rem; color: #cbd5e1; }
+
+    .hero-qr-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .hero-qr-box:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .hero-qr-box img { width: 82px; height: 82px; background: #fff; padding: 4px; border-radius: 8px; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 135px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+    }
+    .tab-btn.feedback-highlight:not(.active) {
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fde68a;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .card.cyan { border-top: 4px solid var(--cyan); }
+    .card.green { border-top: 4px solid var(--green); }
+    .card.amber { border-top: 4px solid var(--amber); }
+    .card.purple { border-top: 4px solid var(--purple); }
+    .card.red { border-top: 4px solid var(--red); }
+
+    .card h2 { font-size: 1.15rem; margin-bottom: 10px; color: #ffffff; }
+    .card h3 { font-size: 1.02rem; margin-bottom: 8px; color: var(--cyan); }
+    .card p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 10px; }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #ffffff; }
+    .btn.green { background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16; }
+    .btn.amber { background: linear-gradient(135deg, #facc15, #f59e0b); color: #1c1002; }
+    .btn.purple { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #ffffff; }
+    .btn.outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+
+    /* File Download Row */
+    .dl-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .dl-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dl-item .dl-info strong { display: block; font-size: 0.94rem; color: #ffffff; }
+    .dl-item .dl-info span { font-size: 0.8rem; color: var(--muted); }
+
+    /* 45-min Timeline Bar */
+    .time-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .time-seg { display: flex; align-items: center; justify-content: center; color: #fff; padding: 0 4px; text-align: center; }
+
+    /* Online Feedback Form */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--cyan); }
+    .form-textarea { min-height: 78px; resize: vertical; }
+
+    .star-row {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .star-row .dim-title { font-size: 0.9rem; font-weight: 700; color: #ffffff; }
+    .star-row .dim-sub { font-size: 0.78rem; color: var(--muted); display: block; }
+    .stars { display: inline-flex; gap: 4px; align-items: center; }
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.55rem;
+      cursor: pointer;
+      color: #475569;
+      transition: transform 0.12s, color 0.12s;
+      line-height: 1;
+    }
+    .star-btn.lit { color: #facc15; text-shadow: 0 0 8px rgba(250, 204, 21, 0.5); }
+    .star-btn:hover { transform: scale(1.18); }
+    .star-score-tag { font-size: 0.8rem; font-weight: 700; color: var(--amber); min-width: 58px; text-align: right; }
+
+    /* Feedback Wall & Summary Bars */
+    .dim-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+    .dim-bar-lbl { width: 175px; font-weight: 700; color: #e2e8f0; flex-shrink: 0; }
+    .dim-bar-track { flex: 1; height: 14px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .dim-bar-fill { height: 100%; background: linear-gradient(90deg, #facc15, #4ade80); border-radius: 999px; transition: width 0.35s ease; }
+    .dim-bar-val { width: 62px; text-align: right; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; }
+
+    .fb-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .fb-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .fb-card-head strong { color: #ffffff; font-size: 0.96rem; }
+    .fb-card-head span { font-size: 0.78rem; color: var(--muted); }
+    .fb-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .fb-pill { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: rgba(250, 204, 21, 0.14); color: #fde68a; border: 1px solid rgba(250, 204, 21, 0.35); }
+    .fb-text { font-size: 0.88rem; color: #e2e8f0; margin-top: 5px; }
+
+    /* Big QR Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 22, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .qr-modal {
+      background: #0f172a;
+      border: 2px solid var(--cyan);
+      border-radius: 20px;
+      padding: 28px 32px;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+    }
+    .qr-modal img { width: 260px; height: 260px; background: #fff; padding: 10px; border-radius: 14px; margin: 14px 0; }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .status-banner.show { display: block; }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .dim-bar-lbl { width: 120px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Hero Header with One-Click Big QR Modal -->
+    <header class="hero">
+      <div class="hero-text">
+        <span class="hero-tag">國中自然第一冊 • 第 4 章 4-1 實驗 4-1-1 • 科技輔助自主學習四學模式</span>
+        <h1>⚡ 反應時間測定、統計與討論｜公開授課入口網</h1>
+        <p>一站整合【說課・觀課・議課文件】、【互動教學簡報】、【四合一反應實驗室】、【漫畫任務學習單】與【線上議課建議表】</p>
+      </div>
+      <div class="hero-qr-box" id="openBigQrBtn" title="點擊放大投影給全體觀課老師掃描">
+        <img id="heroQrImg" src="" alt="本站 QR Code" />
+        <div>
+          <strong style="display:block; font-size:0.88rem; color:var(--cyan);">📱 掃碼進入本站</strong>
+          <span style="font-size:0.74rem; color:var(--muted);">點擊放大投影 QR Code</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">🏠 總覽與線上工具</button>
+      <button class="tab-btn" data-tab="flow">📋 說課與觀課流程</button>
+      <button class="tab-btn" data-tab="downloads">📂 教案／簡報／講義下載</button>
+      <button class="tab-btn feedback-highlight" data-tab="feedback">📝 線上議課建議表</button>
+      <button class="tab-btn" data-tab="wall">📊 議課回饋總覽牆</button>
+    </nav>
+
+    <!-- TAB 1: Overview & Interactive Web Apps -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="card green">
+          <h3>⚡ 四合一反應時間綜合實驗室</h3>
+          <p>學生只需掃描一個碼，即可在同一頁面登錄<strong>📏 實體接尺(cm換算)</strong>、實測<strong>👁️ 視覺變色(支援簡報筆)</strong>、<strong>🎧 純聽覺聲音</strong>與<strong>🎯 神槍手射擊</strong>，並一鍵上傳 Google 試算表顯示四模式全班趨勢圖！</p>
+          <div class="btn-row">
+            <a class="btn green" href="https://otterlin.github.io/reaction-lab/" target="_blank">🚀 開啟四合一實驗室</a>
+          </div>
+        </div>
+
+        <div class="card cyan">
+          <h3>🖥️ 互動式網頁教學簡報</h3>
+          <p>內嵌 12 張課本高清神經傳導圖解（點擊全螢幕放大）、隨堂「神經傳導路徑動態模擬器」、接尺自由落體滑桿與「0.2s vs 0.8s 行車安全車距模擬器」。</p>
+          <div class="btn-row">
+            <a class="btn primary" href="https://otterlin.github.io/reaction-slides/" target="_blank">🖥️ 開啟互動教學簡報</a>
+          </div>
+        </div>
+
+        <div class="card amber">
+          <h3>📝 線上議課建議表與回饋牆</h3>
+          <p>觀課教師可直接在手機上填寫四大自主學習檢核星等與質性建議，支援串接 Google 試算表即時匯聚至大螢幕「議課回饋牆」與匯出 CSV！</p>
+          <div class="btn-row">
+            <button class="btn amber" onclick="switchTab('feedback')">✍️ 立即填寫議課建議</button>
+            <button class="btn outline" onclick="switchTab('wall')">📊 看回饋牆</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <h2>🎯 本堂自主學習公開觀課三大創新亮點</h2>
+        <div class="grid-3" style="margin-top:10px;">
+          <div style="background:rgba(15,23,42,0.6); padding:14px; border-radius:12px;">
+            <strong style="color:var(--cyan);">1. 漫畫任務 × 自主定標選關</strong>
+            <p style="font-size:0.84rem; margin-top:6px;">以原創彩漫《閃電特務》串聯四學流程，課前因材網自學，課中自訂速度目標、押注假說並自主選關挑戰聽覺或射擊。</p>
+          </div>
+          <div style="background:rgba(15,23,42,0.6); padding:14px; border-radius:12px;">
+            <strong style="color:var(--green);">2. 實體接尺 × 數位消弭誤差</strong>
+            <p style="font-size:0.84rem; margin-top:6px;">保留經典自由落體接尺體驗，再以電腦亂數秒數與無線簡報筆消除人工暗示誤差，進行純視覺／純聽覺／空間射擊實證比較。</p>
+          </div>
+          <div style="background:rgba(15,23,42,0.6); padding:14px; border-radius:12px;">
+            <strong style="color:var(--amber);">3. Google Sheet 全班趨勢大數據</strong>
+            <p style="font-size:0.84rem; margin-top:6px;">全班填寫姓名即時上傳，大螢幕自動繪製第 1～5 次四模式趨勢折線與常態分佈圖，以數據證據論證練習效應與防禦駕駛安全車距。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 45-Min Observation Flow -->
+    <section class="tab-panel" id="tab-flow">
+      <div class="card cyan" style="margin-bottom:16px;">
+        <h2>⏱️ 45 分鐘「科技輔助四學模式」觀課流程時間軸</h2>
+        <div class="time-bar">
+          <div class="time-seg" style="width:12%; background:#475569;">課前自學</div>
+          <div class="time-seg" style="width:13%; background:#0284c7;">自學 5'</div>
+          <div class="time-seg" style="width:30%; background:#059669;">組內共學實作 15'</div>
+          <div class="time-seg" style="width:22.5%; background:#d97706;">組間互學 12'</div>
+          <div class="time-seg" style="width:22.5%; background:#dc2626;">導學素養 13'</div>
+        </div>
+
+        <div class="dl-list">
+          <div class="dl-item">
+            <div class="dl-info">
+              <strong>課前準備【翻轉自學】因材網 Dc-IV-1-7～1-9 微課預習</strong>
+              <span>學生觀看影片完成課前 3 題診斷，於學習單自訂速度目標並下注第 5 次快慢假說；教師檢視星空圖鎖定迷思。</span>
+            </div>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <strong>0–5 分鐘【學生自學】4 格彩漫導入 &amp; Mission 1 閃電傳導密碼</strong>
+              <span>從 145 km/h 棒球速球切入，完成 6 站神經傳導路徑填空，透過互動簡報路徑模擬器釐清意識行為與脊髓路徑。</span>
+            </div>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <strong>5–20 分鐘【組內共學】Mission 2–3 實體接尺 × 四合一數位自主選關</strong>
+              <span>雙人嚴守變因測 5 次接尺並登錄換算；平板必測視覺變色，自選純聽覺（可用無線簡報筆閉眼測）或神槍手射擊並上傳雲端。</span>
+            </div>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <strong>20–32 分鐘【組間互學】Mission 4 全班雲端大數據偵探論證</strong>
+              <span>投屏全班第 1～5 次四模式趨勢折線圖，小組論證練習效應神經機制、排查異常變慢值（不竄改數據）與 4 大中樞陷阱快篩。</span>
+            </div>
+          </div>
+          <div class="dl-item">
+            <div class="dl-info">
+              <strong>32–45 分鐘【教師導學】FINAL BOSS 防禦駕駛計算 × 因材網後測升級</strong>
+              <span>代入個人 5 次平均算時速 60 km/h 反應衝刺距離（0.2s vs 0.8s），完成因材網隨堂後測與 3 星自主學習策略自評。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: All Materials Download Center -->
+    <section class="tab-panel" id="tab-downloads">
+      <div class="grid-2">
+        <div class="card cyan">
+          <h2>📁 說課・觀課・議課完整文件</h2>
+          <div class="dl-list">
+            <div class="dl-item">
+              <div class="dl-info"><strong>01. 公開授課【說課】講稿與備課重點</strong><span>5分鐘說課稿、差異化鷹架、3大觀課聚焦提問</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn primary" href="downloads/01_公開授課說課講稿與備課重點.pdf" target="_blank">PDF</a>
+                <a class="btn outline" href="downloads/01_公開授課說課講稿與備課重點.docx" download>Word</a>
+              </div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-info"><strong>02. 公開【觀課】流程圖表與重點報告</strong><span>含2張高解析全彩流程圖、3組QR Code、觀課檢核表</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn primary" href="downloads/國中自然第一冊_反應時間測定自主學習_公開觀課流程與重點報告.pdf" target="_blank">PDF</a>
+                <a class="btn outline" href="downloads/國中自然第一冊_反應時間測定自主學習_公開觀課流程與重點報告.docx" download>Word</a>
+              </div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-info"><strong>03. 課後【議課】引導提綱與共備紀錄表</strong><span>30分鐘議課流程、自評表、5大焦點提綱與簽到表</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn primary" href="downloads/02_課後議課引導提綱與共備紀錄表.pdf" target="_blank">PDF</a>
+                <a class="btn outline" href="downloads/02_課後議課引導提綱與共備紀錄表.docx" download>Word</a>
+              </div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-info"><strong>04. 自主學習教案（1節課精實版／4節完整版）</strong><span>對應 108 課綱與因材網 Dc-IV-1 完整教案</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn outline" href="downloads/國中自然第一冊_反應時間測定統計與討論_一節課自主學習教案.docx" download>1節教案</a>
+                <a class="btn outline" href="downloads/國中自然第一冊_神經與反應時間_自主學習教學實驗教案.docx" download>4節教案</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card green">
+          <h2>🦸 學生講義・簡報・雲端程式下載</h2>
+          <div class="dl-list">
+            <div class="dl-item">
+              <div class="dl-info"><strong>⚡《閃電特務》漫畫任務自主學習單（學生版）</strong><span>雙面 A4 全彩漫畫 RPG 任務版（含雙 QR Code）</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn green" href="downloads/國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單.pdf" target="_blank">PDF</a>
+                <a class="btn outline" href="downloads/國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單.docx" download>Word</a>
+              </div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-info"><strong>✅《閃電特務》漫畫任務單【教師參考答案版】</strong><span>全紅字標準解答、示範數據與評量引導</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn amber" href="downloads/國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單_教師參考答案版.pdf" target="_blank">PDF</a>
+                <a class="btn outline" href="downloads/國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單_教師參考答案版.docx" download>Word</a>
+              </div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-info"><strong>📄 經典標準版自主學習單 &amp; 16頁圖解 PPTX</strong><span>傳統精簡表格講義與內嵌課本高清圖簡報</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn outline" href="downloads/國中自然第一冊_反應時間測定統計與討論_學生自主學習單.pdf" target="_blank">標準單PDF</a>
+                <a class="btn purple" href="downloads/國中自然_神經傳導與反應時間測定_圖解教學簡報.pptx" download>16頁PPTX</a>
+              </div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-info"><strong>☁️ Google Sheets Apps Script 後端（Code.gs）</strong><span>同時收齊「學生四合一數據」與「線上議課建議表」</span></div>
+              <div class="btn-row" style="margin:0;">
+                <a class="btn primary" href="downloads/Code.gs" download>下載 Code.gs</a>
+                <a class="btn outline" href="downloads/GoogleSheet部署說明.md" target="_blank">部署說明</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Online Post-Lesson Feedback Form (線上議課建議表) -->
+    <section class="tab-panel" id="tab-feedback">
+      <div class="card amber">
+        <h2>📝 公開授課【線上議課建議表】</h2>
+        <p>感謝您蒞臨觀課！請依據課堂觀察到的學生自主學習證據勾選四大維度評等，並留下寶貴的亮點回饋與共備建議。</p>
+
+        <form id="feedbackForm">
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="form-group" style="margin:0;">
+              <label for="fbTeacherName">觀課教師姓名 *</label>
+              <input id="fbTeacherName" class="form-input" type="text" required placeholder="例如：林明志 老師" maxlength="24" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="fbSchool">服務學校 / 領域（選填）</label>
+              <input id="fbSchool" class="form-input" type="text" placeholder="例如：○○國中 / 自然科" maxlength="36" />
+            </div>
+          </div>
+
+          <label style="display:block; font-size:0.9rem; font-weight:700; color:#fde68a; margin-bottom:8px;">⭐ 四大觀課核心維度評量（點擊星星 1～5 分）</label>
+
+          <div class="star-row" data-dim="0">
+            <div>
+              <span class="dim-title">維度一｜自主定標與先備概念檢核【學生自學】</span>
+              <span class="dim-sub">運用因材網預習寫出神經路徑，自訂目標並提出科學預測假說</span>
+            </div>
+            <div class="stars" id="stars-0"></div>
+          </div>
+
+          <div class="star-row" data-dim="1">
+            <div>
+              <span class="dim-title">維度二｜變因控制與自主選關實作【組內共學】</span>
+              <span class="dim-sub">接尺互把關變因、運用數位網站/簡報筆自主選關實測並上傳數據</span>
+            </div>
+            <div class="stars" id="stars-1"></div>
+          </div>
+
+          <div class="star-row" data-dim="2">
+            <div>
+              <span class="dim-title">維度三｜大數據判讀與科學論證互動【組間互學】</span>
+              <span class="dim-sub">依全班趨勢圖解釋練習效應、客觀排查異常值並分辨反射與意識中樞</span>
+            </div>
+            <div class="stars" id="stars-2"></div>
+          </div>
+
+          <div class="star-row" data-dim="3">
+            <div>
+              <span class="dim-title">維度四｜素養生活遷移與後設反思【教師導學】</span>
+              <span class="dim-sub">連結 0.2s vs 0.8s 防禦駕駛安全車距、完成因材網後測與自我評量</span>
+            </div>
+            <div class="stars" id="stars-3"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label for="fbHighlight">✨ 1. 本堂課最值得肯定的教學亮點（學生自主學習表現／數位工具整合效益）</label>
+            <textarea id="fbHighlight" class="form-textarea" placeholder="例如：學生拿無線簡報筆閉眼測聽覺反應非常專注，看到全班四模式趨勢折線圖時討論超熱烈！"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="fbDifficulty">🔍 2. 課堂中觀察到的學生學習困難或迷思</label>
+            <textarea id="fbDifficulty" class="form-textarea" placeholder="例如：部分學生對『聽旋律哼歌不經脊髓』一開始仍容易誤勾經過脊髓，小組互學後才釐清。"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="fbSuggestion">💡 3. 議課精進建議或跨班推廣想法</label>
+            <textarea id="fbSuggestion" class="form-textarea" placeholder="例如：建議下次可讓理化老師跨科接續討論自由落體加速度，或進行七年級跨班大數據 PK！"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn amber" id="submitFbBtn">☁️ 送出線上議課建議</button>
+            <button type="button" class="btn outline" id="copyMyFbBtn">📋 複製我填寫的文字</button>
+            <button type="button" class="btn outline" onclick="switchTab('wall')">📊 前往議課回饋牆</button>
+          </div>
+
+          <div class="status-banner" id="fbStatusBanner"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: Live Feedback Wall (議課回饋總覽牆) -->
+    <section class="tab-panel" id="tab-wall">
+      <div class="card purple" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <h2 style="margin:0;">📊 線上議課回饋總覽牆（議課主持人投影專用）</h2>
+          <div class="btn-row" style="margin:0;">
+            <button class="btn outline" id="refreshWallBtn">⟳ 立即同步</button>
+            <button class="btn outline" id="demoWallBtn">🧪 載入示範議課回饋</button>
+            <button class="btn green" id="exportCsvBtn">📥 匯出 CSV (Excel)</button>
+          </div>
+        </div>
+
+        <!-- Cloud API Setup Bar -->
+        <div style="background:rgba(15,23,42,0.72); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px 14px; margin-bottom:16px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <strong style="font-size:0.84rem; color:var(--cyan);">☁️ Google Apps Script 網址（與四合一實驗室共用同一組 /exec）：</strong>
+            <input type="text" id="apiInput" class="form-input" style="flex:1; min-width:220px; padding:7px 10px;" placeholder="貼上 https://script.google.com/macros/s/.../exec 即可跨裝置即時蒐集全體老師回饋" />
+            <button class="btn primary" id="saveApiBtn" type="button">儲存並連線</button>
+          </div>
+          <div id="connectedShareNote" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.82rem; color:#86efac;">
+            ✅ 已連線 Google 試算表！點擊上方「📱 掃碼進入本站」即會自動產生<strong>附帶雲端連線的議課專用 QR Code</strong>，觀課老師掃碼即可直接送出回饋至您的試算表！
+            <button class="btn outline" id="copyConnectedFbUrlBtn" style="padding:4px 10px; margin-left:8px; font-size:0.76rem;" type="button">🔗 複製附連線議課連結</button>
+          </div>
+        </div>
+
+        <!-- 4-Dimension Average Bar Summary -->
+        <div style="background:rgba(15,23,42,0.62); border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:var(--amber);">⭐ 四大觀課維度全體平均星等（滿分 5.0）</strong>
+            <span id="wallCountBadge" style="font-size:0.84rem; color:var(--cyan); font-weight:700;">共 0 位教師回饋</span>
+          </div>
+          <div class="dim-bar-row"><span class="dim-bar-lbl">維度一：自主定標自學</span><div class="dim-bar-track"><div class="dim-bar-fill" id="bar-0" style="width:0%"></div></div><span class="dim-bar-val" id="val-0">--</span></div>
+          <div class="dim-bar-row"><span class="dim-bar-lbl">維度二：變因選關實作</span><div class="dim-bar-track"><div class="dim-bar-fill" id="bar-1" style="width:0%"></div></div><span class="dim-bar-val" id="val-1">--</span></div>
+          <div class="dim-bar-row"><span class="dim-bar-lbl">維度三：大數據科學論證</span><div class="dim-bar-track"><div class="dim-bar-fill" id="bar-2" style="width:0%"></div></div><span class="dim-bar-val" id="val-2">--</span></div>
+          <div class="dim-bar-row"><span class="dim-bar-lbl">維度四：素養遷移反思</span><div class="dim-bar-track"><div class="dim-bar-fill" id="bar-3" style="width:0%"></div></div><span class="dim-bar-val" id="val-3">--</span></div>
+        </div>
+
+        <!-- Individual Feedback Cards -->
+        <div id="feedbackWallList">
+          <p style="text-align:center; color:var(--muted); padding:20px;">尚無議課回饋紀錄，請至「📝 線上議課建議表」填寫送出，或點擊「🧪 載入示範議課回饋」預覽效果。</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Fullscreen Big QR Modal -->
+  <div class="modal-bg" id="bigQrModal">
+    <div class="qr-modal">
+      <h2 style="font-size:1.25rem; color:var(--cyan);">📱 公開授課資料網 × 線上議課表</h2>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">請以手機或平板掃描下方 QR Code 下載資料或填寫線上議課建議</p>
+      <img id="bigQrImg" src="" alt="大尺寸 QR Code" />
+      <div id="bigQrUrl" style="font-size:0.76rem; color:#cbd5e1; word-break:break-all; margin-bottom:14px;"></div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn primary" id="copyPortalUrlBtn" type="button">🔗 複製網址</button>
+        <button class="btn outline" id="closeBigQrBtn" type="button">✕ 關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_API = 'reaction_gas_api_url';
+    const STORAGE_LOCAL_FB = 'reaction_local_feedbacks_v1';
+
+    let gasApiUrl = '';
+    let selectedScores = [5, 5, 5, 5];
+    let feedbacks = [];
+
+    // Tabs
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+    function switchTab(name) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      tabPanels.forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+      if (name === 'wall') loadFeedbackWall();
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Render 4 Star Pickers
+    const scoreText = { 1: '待加強', 2: '需引導', 3: '尚可', 4: '優良', 5: '充分達成' };
+    for (let d = 0; d < 4; d++) {
+      const container = document.getElementById(`stars-${d}`);
+      const renderDimStars = () => {
+        container.innerHTML = '';
+        for (let s = 1; s <= 5; s++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'star-btn' + (s <= selectedScores[d] ? ' lit' : '');
+          btn.textContent = '★';
+          btn.title = `${s} 分 (${scoreText[s]})`;
+          btn.addEventListener('click', () => { selectedScores[d] = s; renderDimStars(); });
+          container.appendChild(btn);
+        }
+        const tag = document.createElement('span');
+        tag.className = 'star-score-tag';
+        tag.textContent = `${selectedScores[d]}分 ${scoreText[selectedScores[d]]}`;
+        container.appendChild(tag);
+      };
+      renderDimStars();
+    }
+
+    // Cloud API & QR Code URL builder
+    function getPortalShareUrl(goFeedback = false) {
+      const base = window.location.origin + window.location.pathname;
+      const q = gasApiUrl ? `?api=${encodeURIComponent(gasApiUrl)}` : '';
+      const h = goFeedback ? '#feedback' : '';
+      return base + q + h;
+    }
+
+    function updateQrAndApiUI() {
+      const shareUrl = getPortalShareUrl(false);
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(shareUrl)}`;
+      document.getElementById('heroQrImg').src = qrSrc;
+      document.getElementById('bigQrImg').src = qrSrc;
+      document.getElementById('bigQrUrl').textContent = shareUrl;
+      document.getElementById('apiInput').value = gasApiUrl;
+      document.getElementById('connectedShareNote').style.display = gasApiUrl ? 'block' : 'none';
+    }
+
+    function initSettings() {
+      const params = new URLSearchParams(window.location.search);
+      const urlApi = params.get('api');
+      if (urlApi && urlApi.startsWith('https://script.google.com/')) {
+        gasApiUrl = urlApi.trim();
+        localStorage.setItem(STORAGE_API, gasApiUrl);
+      } else {
+        gasApiUrl = (localStorage.getItem(STORAGE_API) || '').trim();
+      }
+      try {
+        feedbacks = JSON.parse(localStorage.getItem(STORAGE_LOCAL_FB) || '[]');
+      } catch (_) { feedbacks = []; }
+
+      updateQrAndApiUI();
+      if (window.location.hash === '#feedback') switchTab('feedback');
+      else if (window.location.hash === '#wall') switchTab('wall');
+    }
+
+    // Big QR Modal
+    const bigQrModal = document.getElementById('bigQrModal');
+    document.getElementById('openBigQrBtn').addEventListener('click', () => bigQrModal.classList.add('open'));
+    document.getElementById('closeBigQrBtn').addEventListener('click', () => bigQrModal.classList.remove('open'));
+    bigQrModal.addEventListener('click', e => { if (e.target === bigQrModal) bigQrModal.classList.remove('open'); });
+    document.getElementById('copyPortalUrlBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(getPortalShareUrl(false)).then(() => alert('✅ 已複製本入口網網址！'));
+    });
+
+    document.getElementById('saveApiBtn').addEventListener('click', () => {
+      gasApiUrl = document.getElementById('apiInput').value.trim();
+      localStorage.setItem(STORAGE_API, gasApiUrl);
+      updateQrAndApiUI();
+      loadFeedbackWall();
+    });
+
+    document.getElementById('copyConnectedFbUrlBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(getPortalShareUrl(true)).then(() => alert('✅ 已複製附帶雲端連線的線上議課建議表連結！'));
+    });
+
+    // Submit Feedback Form
+    const fbForm = document.getElementById('feedbackForm');
+    const fbStatus = document.getElementById('fbStatusBanner');
+    const submitFbBtn = document.getElementById('submitFbBtn');
+
+    function showBanner(msg, isOk) {
+      fbStatus.textContent = msg;
+      fbStatus.style.background = isOk ? 'rgba(34,197,94,0.16)' : 'rgba(248,113,113,0.18)';
+      fbStatus.style.border = isOk ? '1px solid #4ade80' : '1px solid #f87171';
+      fbStatus.style.color = isOk ? '#bbf7d0' : '#fecaca';
+      fbStatus.classList.add('show');
+    }
+
+    fbForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const teacherName = document.getElementById('fbTeacherName').value.trim();
+      if (!teacherName) { showBanner('⚠️ 請填寫觀課教師姓名！', false); return; }
+
+      const payload = {
+        type: 'feedback',
+        timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+        teacherName,
+        school: document.getElementById('fbSchool').value.trim(),
+        d1: selectedScores[0], d2: selectedScores[1], d3: selectedScores[2], d4: selectedScores[3],
+        scores: [...selectedScores],
+        highlight: document.getElementById('fbHighlight').value.trim(),
+        difficulty: document.getElementById('fbDifficulty').value.trim(),
+        suggestion: document.getElementById('fbSuggestion').value.trim()
+      };
+
+      submitFbBtn.disabled = true;
+      submitFbBtn.textContent = '⏳ 送出中...';
+
+      // Save locally first so wall always reflects submission
+      feedbacks.unshift(payload);
+      localStorage.setItem(STORAGE_LOCAL_FB, JSON.stringify(feedbacks));
+
+      if (gasApiUrl) {
+        try {
+          const res = await fetch(gasApiUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          let ok = res.ok, err = '';
+          try { const d = await res.json(); ok = !!d.ok; err = d.error || ''; } catch (_) {}
+          if (!ok) throw new Error(err || '伺服器回應異常');
+          showBanner(`🎉 感謝 ${teacherName}！您的議課建議已成功寫入 Google 試算表並顯示於「議課回饋總覽牆」！`, true);
+        } catch (err) {
+          showBanner(`⚠️ 已暫存於本機回饋牆，但雲端寫入失敗：${err.message}`, false);
+        }
+      } else {
+        showBanner(`✅ 感謝 ${teacherName}！您的議課建議已紀錄至本機「議課回饋總覽牆」（若要跨手機即時彙整，請主持人於回饋牆貼上 Google Apps Script 網址）。`, true);
+      }
+
+      submitFbBtn.disabled = false;
+      submitFbBtn.textContent = '☁️ 送出線上議課建議';
+      document.getElementById('fbHighlight').value = '';
+      document.getElementById('fbDifficulty').value = '';
+      document.getElementById('fbSuggestion').value = '';
+    });
+
+    document.getElementById('copyMyFbBtn').addEventListener('click', () => {
+      const name = document.getElementById('fbTeacherName').value.trim() || '觀課教師';
+      const txt =
+        `【公開授課議課回饋】${name} (${document.getElementById('fbSchool').value.trim()})\n` +
+        `四維度評分：自主定標 ${selectedScores[0]}★｜變因選關 ${selectedScores[1]}★｜大數據論證 ${selectedScores[2]}★｜素養遷移 ${selectedScores[3]}★\n` +
+        `✨ 亮點：${document.getElementById('fbHighlight').value.trim()}\n` +
+        `🔍 學生困難：${document.getElementById('fbDifficulty').value.trim()}\n` +
+        `💡 精進建議：${document.getElementById('fbSuggestion').value.trim()}`;
+      navigator.clipboard.writeText(txt).then(() => showBanner('✅ 已複製您填寫的議課建議文字！', true));
+    });
+
+    // Load & Render Feedback Wall
+    async function loadFeedbackWall() {
+      if (gasApiUrl) {
+        try {
+          const sep = gasApiUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${gasApiUrl}${sep}type=feedback&_t=${Date.now()}`, { redirect: 'follow' });
+          const data = await res.json();
+          if (data.ok && Array.isArray(data.feedbacks)) {
+            feedbacks = data.feedbacks;
+          }
+        } catch (_) {}
+      }
+      renderFeedbackWall();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderFeedbackWall() {
+      const listEl = document.getElementById('feedbackWallList');
+      document.getElementById('wallCountBadge').textContent = `共 ${feedbacks.length} 位教師回饋`;
+
+      if (!feedbacks.length) {
+        for (let i = 0; i < 4; i++) {
+          document.getElementById(`bar-${i}`).style.width = '0%';
+          document.getElementById(`val-${i}`).textContent = '--';
+        }
+        listEl.innerHTML = '<p style="text-align:center; color:var(--muted); padding:20px;">尚無議課回饋紀錄，請至「📝 線上議課建議表」填寫送出，或點擊「🧪 載入示範議課回饋」預覽效果。</p>';
+        return;
+      }
+
+      const sums = [0, 0, 0, 0];
+      feedbacks.forEach(f => {
+        const sc = f.scores || [f.d1 || 5, f.d2 || 5, f.d3 || 5, f.d4 || 5];
+        for (let i = 0; i < 4; i++) sums[i] += Number(sc[i]);
+      });
+      for (let i = 0; i < 4; i++) {
+        const avg = sums[i] / feedbacks.length;
+        document.getElementById(`bar-${i}`).style.width = `${(avg / 5) * 100}%`;
+        document.getElementById(`val-${i}`).textContent = `${avg.toFixed(2)} ★`;
+      }
+
+      listEl.innerHTML = feedbacks.map(f => {
+        const sc = f.scores || [f.d1 || 5, f.d2 || 5, f.d3 || 5, f.d4 || 5];
+        return `
+          <div class="fb-card">
+            <div class="fb-card-head">
+              <strong>👩‍🏫 ${esc(f.teacherName)} ${f.school ? `（${esc(f.school)}）` : ''}</strong>
+              <span>${esc(f.timestamp || '')}</span>
+            </div>
+            <div class="fb-pills">
+              <span class="fb-pill">自學定標 ${sc[0]}★</span>
+              <span class="fb-pill">變因選關 ${sc[1]}★</span>
+              <span class="fb-pill">大數據論證 ${sc[2]}★</span>
+              <span class="fb-pill">素養遷移 ${sc[3]}★</span>
+            </div>
+            ${f.highlight ? `<div class="fb-text">✨ <strong>亮點：</strong>${esc(f.highlight)}</div>` : ''}
+            ${f.difficulty ? `<div class="fb-text">🔍 <strong>觀察困難：</strong>${esc(f.difficulty)}</div>` : ''}
+            ${f.suggestion ? `<div class="fb-text">💡 <strong>精進建議：</strong>${esc(f.suggestion)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('refreshWallBtn').addEventListener('click', loadFeedbackWall);
+
+    document.getElementById('demoWallBtn').addEventListener('click', () => {
+      feedbacks = [
+        {
+          timestamp: '2026-12-06 10:55', teacherName: '王雅婷 老師', school: '○○國中 / 自然科',
+          scores: [5, 5, 5, 5],
+          highlight: '漫畫任務學習單讓原本較安靜的學生也主動設定目標並搶著選關；拿無線簡報筆閉眼測聽覺反應全班氣氛超棒！',
+          difficulty: '第 2 組學生初次接尺時忘記對齊 0 公分，還好搭檔及時提醒並重新量測。',
+          suggestion: '四模式全班趨勢圖非常震撼，建議未來可跨班彙整 701～705 班數據做成全年級常態分佈專題！'
+        },
+        {
+          timestamp: '2026-12-06 10:53', teacherName: '陳志豪 主任', school: '教務處 / 資訊科技',
+          scores: [5, 5, 4, 5],
+          highlight: '把實體接尺、視覺變色、聽覺聲音與神槍手射擊整合在單一網頁並直連 Google 試算表，真正做到科技為探究服務！',
+          difficulty: '部分同學在解釋「射擊為什麼比變色慢」時只寫了要移動滑鼠，經老師追問後才連結到小腦協調。',
+          suggestion: '可在簡報或學習單補上一張小腦功能的小圖示提示，引導學生更快精準使用科學名詞。'
+        },
+        {
+          timestamp: '2026-12-06 10:51', teacherName: '林佳穎 老師', school: '友校自然輔導團',
+          scores: [5, 5, 5, 5],
+          highlight: '面對第 5 次反而變慢的異常數據，老師肯定學生不竄改並引導排查視覺疲勞，這是最真實的科學素養示範！',
+          difficulty: '時速 60 km/h 換算成 16.7 m/s 對少數數學較弱的學生需要多 10 秒鐘引導。',
+          suggestion: '互動簡報的車距滑桿很直覺，建議讓學生先用手算再拉滑桿驗證，印象會更深刻。'
+        }
+      ];
+      renderFeedbackWall();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      if (!feedbacks.length) { alert('尚無議課回饋可匯出！'); return; }
+      const header = ['送出時間','觀課教師','學校領域','維度1_自主定標','維度2_變因選關','維度3_大數據論證','維度4_素養反思','教學亮點','觀察困難','精進建議'];
+      const rows = feedbacks.map(f => {
+        const sc = f.scores || [f.d1, f.d2, f.d3, f.d4];
+        return [f.timestamp, f.teacherName, f.school, sc[0], sc[1], sc[2], sc[3], f.highlight, f.difficulty, f.suggestion]
+          .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+      });
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '公開授課_線上議課建議紀錄.csv';
+      a.click();
+    });
+
+    initSettings();
+  </script>
+</body>
+</html>
