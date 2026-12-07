@@ -303,6 +303,149 @@
     }
     .status-banner.show { display: block; }
 
+    /* Teacher Admin Panel Styles */
+    .tab-btn.admin-highlight {
+      border-color: rgba(45, 212, 191, 0.65);
+      color: #5eead4;
+      background: rgba(13, 148, 136, 0.14);
+    }
+    .tab-btn.admin-highlight.active {
+      background: linear-gradient(135deg, #2dd4bf, #0d9488);
+      color: #042f2e;
+      border-color: #2dd4bf;
+    }
+    .admin-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+    .admin-status-pill.ok {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(74, 222, 128, 0.6);
+      color: #86efac;
+    }
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .admin-kpi {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .admin-kpi:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .admin-kpi.selected { border-color: #2dd4bf; background: rgba(13, 148, 136, 0.2); box-shadow: 0 0 14px rgba(45, 212, 191, 0.25); }
+    .admin-kpi .ak-lbl { font-size: 0.78rem; color: var(--muted); }
+    .admin-kpi .ak-val { font-size: 1.45rem; font-weight: 900; color: #ffffff; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .admin-kpi .ak-sub { font-size: 0.72rem; color: #7dd3fc; margin-top: 2px; }
+
+    .qr-dispatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .qr-dispatch-card {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .qr-dispatch-card img {
+      width: 132px;
+      height: 132px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .qr-dispatch-card strong { font-size: 0.9rem; color: #ffffff; }
+    .qr-dispatch-card span { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+
+    .wizard-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .wizard-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .wizard-step {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .wizard-step strong { display: block; color: var(--cyan); font-size: 0.88rem; margin-bottom: 4px; }
+
+    .admin-table-wrap {
+      overflow-x: auto;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .admin-table th, .admin-table td {
+      padding: 7px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+    .admin-table th { background: rgba(30, 41, 59, 0.9); color: #7dd3fc; font-weight: 700; }
+    .admin-table td.left { text-align: left; white-space: normal; min-width: 140px; }
+
+    .danger-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #fecaca;
+    }
+    .btn.danger { background: rgba(239, 68, 68, 0.22); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.55); }
+    .btn.danger:hover { background: rgba(239, 68, 68, 0.38); }
+
+    @media (max-width: 960px) {
+      .qr-dispatch-grid, .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .wizard-steps { grid-template-columns: 1fr; }
+    }
     @media (max-width: 780px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .dim-bar-lbl { width: 120px; font-size: 0.78rem; }
@@ -317,7 +460,7 @@
       <div class="hero-text">
         <span class="hero-tag">國中自然第一冊 • 第 4 章 4-1 實驗 4-1-1 • 科技輔助自主學習四學模式</span>
         <h1>⚡ 反應時間測定、統計與討論｜公開授課入口網</h1>
-        <p>一站整合【說課・觀課・議課文件】、【互動教學簡報】、【四合一反應實驗室】、【漫畫任務學習單】與【線上議課建議表】</p>
+        <p>一站整合【說課・觀課・議課文件】、【互動教學簡報】、【六合一反應實驗室】、【線上議課建議表】與【⚙️ 教師雲端管理後台】</p>
       </div>
       <div class="hero-qr-box" id="openBigQrBtn" title="點擊放大投影給全體觀課老師掃描">
         <img id="heroQrImg" src="" alt="本站 QR Code" />
@@ -335,6 +478,7 @@
       <button class="tab-btn" data-tab="downloads">📂 教案／簡報／講義下載</button>
       <button class="tab-btn feedback-highlight" data-tab="feedback">📝 線上議課建議表</button>
       <button class="tab-btn" data-tab="wall">📊 議課回饋總覽牆</button>
+      <button class="tab-btn admin-highlight" data-tab="admin">⚙️ 教師管理後台（直連 Sheet）</button>
     </nav>
 
     <!-- TAB 1: Overview & Interactive Web Apps -->
@@ -629,13 +773,144 @@
       </div>
     </section>
 
+    <!-- TAB 6: Teacher Cloud Admin Panel (直連 Apps Script -> Google Sheet) -->
+    <section class="tab-panel" id="tab-admin">
+      <!-- Section A: Connection & Deployment Wizard -->
+      <div class="card green" style="margin-bottom:16px; border-top-color:#2dd4bf;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; color:#5eead4;">⚙️ 教師雲端管理後台｜Google Apps Script 直連 Google Sheet</h2>
+            <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);">只需在此貼上一次 Apps Script 網址，即可同時串接「六合一實驗室、神經路徑排序、中樞周圍填圖與線上議課表」四張 Google 工作表！</p>
+          </div>
+          <span class="admin-status-pill" id="adminStatusPill">🔴 尚未連線 Google Sheet</span>
+        </div>
+
+        <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(45,212,191,0.35); border-radius:12px; padding:14px;">
+          <label for="adminApiInput" style="display:block; font-size:0.84rem; font-weight:700; color:#99f6e4; margin-bottom:6px;">
+            🔗 Google Apps Script 網頁應用程式網址（以 https://script.google.com/macros/s/.../exec 結尾）：
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="adminApiInput" class="form-input" style="flex:1; min-width:260px;" placeholder="貼上您的 Google Apps Script /exec 部署網址..." />
+            <button class="btn green" id="adminConnectBtn" type="button">🔌 儲存並測試直連</button>
+            <button class="btn outline" id="adminClearApiBtn" type="button">✕ 斷開</button>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <a class="btn primary" id="adminOpenSheetBtn" href="#" target="_blank" style="display:none;">📄 直接開啟連線的 Google 試算表</a>
+            <button class="btn outline" id="adminInitSheetsBtn" type="button" style="border-color:#2dd4bf; color:#99f6e4;">🛠️ 遠端建立/檢查 4 張工作表</button>
+            <button class="btn outline" id="adminSyncNowBtn" type="button">⟳ 立即從 Google Sheet 同步</button>
+            <button class="btn outline" id="adminAutoSyncBtn" type="button">🔄 自動同步：關</button>
+            <button class="btn outline" id="toggleWizardBtn" type="button" style="border-color:#facc15; color:#fde047;">📖 3 步驟部署 Apps Script 教學</button>
+          </div>
+
+          <div class="status-banner" id="adminStatusBanner"></div>
+        </div>
+
+        <!-- 3-Step Turnkey Wizard -->
+        <div class="wizard-box" id="adminWizardBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:#fde047; font-size:0.94rem;">🚀 第一次設定？2 分鐘 3 步驟完成 Google Sheet 直連</strong>
+            <div class="btn-row" style="margin:0;">
+              <a class="btn green" href="https://sheets.new" target="_blank" style="padding:6px 12px; font-size:0.8rem;">📄 Step 1：開啟全新 Google 試算表</a>
+              <button class="btn primary" id="copyCodeGsBtn" type="button" style="padding:6px 12px; font-size:0.8rem;">📋 Step 2：一鍵複製完整 Code.gs</button>
+              <a class="btn outline" href="downloads/Code.gs" download style="padding:6px 12px; font-size:0.8rem;">⬇️ 下載 Code.gs</a>
+            </div>
+          </div>
+          <div class="wizard-steps">
+            <div class="wizard-step">
+              <strong>Step 1｜建立試算表並開啟 Apps Script</strong>
+              點上方「開啟全新 Google 試算表」（可命名為「反應時間公開授課雲端」），再點上方選單 <code>擴充功能 → Apps Script</code>。
+            </div>
+            <div class="wizard-step">
+              <strong>Step 2｜貼上最新整合版 Code.gs</strong>
+              點上方「一鍵複製完整 Code.gs」，刪除編輯器內預設程式碼後全選貼上並按 <code>Ctrl + S</code> 儲存。
+            </div>
+            <div class="wizard-step">
+              <strong>Step 3｜部署為「所有人」可存取的網頁應用</strong>
+              點右上角 <code>部署 → 新增部署作業 → 網頁應用程式</code>，設定執行身分：<strong>我</strong>、誰可以存取：<strong>所有人</strong>，複製 <code>/exec</code> 網址貼入上方欄位即可！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section B: 4 Auto-Bound QR Code Dispatch Cards -->
+      <div class="card cyan" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2 style="margin:0;">📱 課堂免設定連線 QR Code 派發中心</h2>
+            <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);">連線完成後，以下 4 組 QR Code 會自動帶入 <code>?api=...</code> 參數——學生與觀課老師掃碼即可直接上傳至您的 Google Sheet，完全免設定！</p>
+          </div>
+          <span id="qrBindStateBadge" class="admin-status-pill">⚠️ 尚未綁定雲端（掃碼將為離線模式）</span>
+        </div>
+
+        <div class="qr-dispatch-grid" id="qrDispatchGrid"></div>
+      </div>
+
+      <!-- Section C: Live 4-Sheet Google Sheet Data Monitor & Remote Management -->
+      <div class="card purple">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2 style="margin:0;">📊 Google Sheet 四張工作表即時監控台</h2>
+            <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);" id="adminLastSyncText">點擊下方任一張工作表卡片，即可即時檢視 Google 試算表中的最新學生作答與觀課回饋紀錄。</p>
+          </div>
+          <button class="btn outline" id="adminDemoPreviewBtn" type="button">🧪 預覽後台示範資料</button>
+        </div>
+
+        <!-- 4 Clickable Sheet KPI Cards -->
+        <div class="admin-kpi-grid" id="adminSheetKpis">
+          <div class="admin-kpi selected" data-sheet="reaction">
+            <div class="ak-lbl">⚡ 工作表 1：反應時間數據</div>
+            <div class="ak-val" id="ak-reaction" style="color:#4ade80;">0 筆</div>
+            <div class="ak-sub" id="aks-reaction">接尺 / 視覺 / 聽覺 / 射擊</div>
+          </div>
+          <div class="admin-kpi" data-sheet="pathway">
+            <div class="ak-lbl">🧠 工作表 2：神經路徑測驗</div>
+            <div class="ak-val" id="ak-pathway" style="color:#f472b6;">0 筆</div>
+            <div class="ak-sub" id="aks-pathway">平均正確率 --%</div>
+          </div>
+          <div class="admin-kpi" data-sheet="nervous">
+            <div class="ak-lbl">🩻 工作表 3：中樞周圍填圖</div>
+            <div class="ak-val" id="ak-nervous" style="color:#2dd4bf;">0 筆</div>
+            <div class="ak-sub" id="aks-nervous">平均 -- 分｜含錯題人數</div>
+          </div>
+          <div class="admin-kpi" data-sheet="feedback">
+            <div class="ak-lbl">📝 工作表 4：議課建議紀錄</div>
+            <div class="ak-val" id="ak-feedback" style="color:#facc15;">0 筆</div>
+            <div class="ak-sub" id="aks-feedback">觀課教師星等與回饋</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Summary Visual Strip (e.g. Nervous Wrong Counts or Pathway Rates) -->
+        <div id="adminSheetSummaryBox" style="margin-bottom:12px;"></div>
+
+        <!-- Dynamic Data Table -->
+        <div class="admin-table-wrap" id="adminTableWrap">
+          <p style="text-align:center; color:var(--muted); padding:20px;">請先在上方貼上 Google Apps Script 網址並點「🔌 儲存並測試直連」，即可即時讀取您的 Google Sheet 資料！</p>
+        </div>
+
+        <!-- Safe Remote Clear Toolbar -->
+        <div class="danger-bar">
+          <div>
+            <strong>🧹 課前測試資料遠端清理（直控 Google Sheet）</strong><br/>
+            <span style="font-size:0.76rem; color:#fca5a5;">正式公開授課前，若試算表內有測試假資料，可於此一鍵清空指定工作表（會保留第一列標題，操作前皆會再次確認）。</span>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <button class="btn danger" data-clear-target="reaction" type="button" style="padding:6px 11px; font-size:0.78rem;">清空反應數據</button>
+            <button class="btn danger" data-clear-target="pathway" type="button" style="padding:6px 11px; font-size:0.78rem;">清空路徑測驗</button>
+            <button class="btn danger" data-clear-target="nervous" type="button" style="padding:6px 11px; font-size:0.78rem;">清空填圖測驗</button>
+            <button class="btn danger" data-clear-target="feedback" type="button" style="padding:6px 11px; font-size:0.78rem;">清空議課紀錄</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <!-- Fullscreen Big QR Modal -->
   <div class="modal-bg" id="bigQrModal">
     <div class="qr-modal">
-      <h2 style="font-size:1.25rem; color:var(--cyan);">📱 公開授課資料網 × 線上議課表</h2>
-      <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">請以手機或平板掃描下方 QR Code 下載資料或填寫線上議課建議</p>
+      <h2 id="bigQrTitle" style="font-size:1.25rem; color:var(--cyan);">📱 公開授課資料網 × 線上議課表</h2>
+      <p id="bigQrSubtitle" style="font-size:0.85rem; color:var(--muted); margin-top:4px;">請以手機或平板掃描下方 QR Code 下載資料或填寫線上議課建議</p>
       <img id="bigQrImg" src="" alt="大尺寸 QR Code" />
       <div id="bigQrUrl" style="font-size:0.76rem; color:#cbd5e1; word-break:break-all; margin-bottom:14px;"></div>
       <div class="btn-row" style="justify-content:center;">
@@ -661,6 +936,10 @@
       tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       tabPanels.forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
       if (name === 'wall') loadFeedbackWall();
+      if (name === 'admin') {
+        renderQrDispatchCards();
+        if (gasApiUrl && !adminDataLoaded) syncAdminFromSheet();
+      }
     }
     tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
@@ -702,7 +981,10 @@
       document.getElementById('bigQrImg').src = qrSrc;
       document.getElementById('bigQrUrl').textContent = shareUrl;
       document.getElementById('apiInput').value = gasApiUrl;
+      const adminInput = document.getElementById('adminApiInput');
+      if (adminInput) adminInput.value = gasApiUrl;
       document.getElementById('connectedShareNote').style.display = gasApiUrl ? 'block' : 'none';
+      if (typeof renderQrDispatchCards === 'function') renderQrDispatchCards();
     }
 
     function initSettings() {
@@ -721,15 +1003,33 @@
       updateQrAndApiUI();
       if (window.location.hash === '#feedback') switchTab('feedback');
       else if (window.location.hash === '#wall') switchTab('wall');
+      else if (window.location.hash === '#admin') switchTab('admin');
     }
 
-    // Big QR Modal
+    // Big QR Modal (reusable for Hero & Admin Dispatch Cards)
     const bigQrModal = document.getElementById('bigQrModal');
-    document.getElementById('openBigQrBtn').addEventListener('click', () => bigQrModal.classList.add('open'));
+    let currentBigQrUrl = '';
+    function openBigQrModal(title, subtitle, url) {
+      currentBigQrUrl = url;
+      document.getElementById('bigQrTitle').textContent = title;
+      document.getElementById('bigQrSubtitle').textContent = subtitle;
+      document.getElementById('bigQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+      document.getElementById('bigQrUrl').textContent = url;
+      bigQrModal.classList.add('open');
+    }
+
+    document.getElementById('openBigQrBtn').addEventListener('click', () => {
+      openBigQrModal(
+        '📱 公開授課資料網 × 線上議課表',
+        gasApiUrl ? '✅ 已自動綁定 Google Sheet！掃碼即可下載資料或填寫線上議課建議' : '請以手機或平板掃描下方 QR Code 下載資料或填寫線上議課建議',
+        getPortalShareUrl(false)
+      );
+    });
     document.getElementById('closeBigQrBtn').addEventListener('click', () => bigQrModal.classList.remove('open'));
     bigQrModal.addEventListener('click', e => { if (e.target === bigQrModal) bigQrModal.classList.remove('open'); });
     document.getElementById('copyPortalUrlBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(getPortalShareUrl(false)).then(() => alert('✅ 已複製本入口網網址！'));
+      const target = currentBigQrUrl || getPortalShareUrl(false);
+      navigator.clipboard.writeText(target).then(() => alert('✅ 已複製連結網址！'));
     });
 
     document.getElementById('saveApiBtn').addEventListener('click', () => {
@@ -737,6 +1037,7 @@
       localStorage.setItem(STORAGE_API, gasApiUrl);
       updateQrAndApiUI();
       loadFeedbackWall();
+      if (gasApiUrl) syncAdminFromSheet();
     });
 
     document.getElementById('copyConnectedFbUrlBtn').addEventListener('click', () => {
@@ -927,7 +1228,443 @@
       a.click();
     });
 
+    // ================= TEACHER CLOUD ADMIN PANEL (Apps Script <-> Google Sheet) =================
+    const LAB_BASE_URL = 'https://otterlin.github.io/reaction-lab/';
+    const NS_SHORT_LABELS = ['①大腦', '②小腦', '③腦幹', '④脊髓', '⑤腦神經', '⑥脊神經', '⑦中樞神經', '⑧周圍神經'];
+
+    let adminActiveSheet = 'reaction';
+    let adminDataLoaded = false;
+    let adminAutoTimer = null;
+    let adminData = {
+      sheetName: '',
+      sheetUrl: '',
+      updatedAt: '',
+      reaction: { records: [] },
+      pathway: { avgAccuracy: 0, qRates: [0,0,0,0], records: [] },
+      nervous: { avgScore: 0, wrongCounts: [0,0,0,0,0,0,0,0], records: [] },
+      feedback: { dimMeans: [0,0,0,0], feedbacks: [] }
+    };
+
+    const adminStatusPill = document.getElementById('adminStatusPill');
+    const adminStatusBanner = document.getElementById('adminStatusBanner');
+    const adminOpenSheetBtn = document.getElementById('adminOpenSheetBtn');
+    const adminWizardBox = document.getElementById('adminWizardBox');
+
+    function showAdminBanner(msg, isOk) {
+      adminStatusBanner.textContent = msg;
+      adminStatusBanner.style.background = isOk ? 'rgba(34,197,94,0.16)' : 'rgba(248,113,113,0.18)';
+      adminStatusBanner.style.border = isOk ? '1px solid #4ade80' : '1px solid #f87171';
+      adminStatusBanner.style.color = isOk ? '#bbf7d0' : '#fecaca';
+      adminStatusBanner.classList.add('show');
+    }
+
+    function buildLabUrl(mode = '') {
+      const params = new URLSearchParams();
+      if (mode) params.set('mode', mode);
+      if (gasApiUrl) params.set('api', gasApiUrl);
+      const qs = params.toString();
+      return qs ? `${LAB_BASE_URL}?${qs}` : LAB_BASE_URL;
+    }
+
+    function renderQrDispatchCards() {
+      const grid = document.getElementById('qrDispatchGrid');
+      const badge = document.getElementById('qrBindStateBadge');
+      if (!grid) return;
+
+      if (gasApiUrl) {
+        badge.className = 'admin-status-pill ok';
+        badge.textContent = '✅ 已自動綁定您的 Google Sheet（學生掃碼免設定）';
+      } else {
+        badge.className = 'admin-status-pill';
+        badge.textContent = '⚠️ 尚未綁定雲端（掃碼將為離線模式）';
+      }
+
+      const items = [
+        {
+          title: '🧪 六合一學生綜合實驗室',
+          desc: '接尺登錄・視覺・聽覺・射擊・路徑排序・填圖一站完成',
+          url: buildLabUrl(''),
+          color: '#4ade80'
+        },
+        {
+          title: '🧠 神經路徑排序遊戲（直達）',
+          desc: '4 關路徑挑戰，即時檢查逐格對錯並寫入全班正確率',
+          url: buildLabUrl('pathway'),
+          color: '#f472b6'
+        },
+        {
+          title: '🩻 中樞/周圍神經填圖（直達）',
+          desc: '①～⑧ 互動解剖填圖，即時統計全班各題錯題人數',
+          url: buildLabUrl('nervous'),
+          color: '#2dd4bf'
+        },
+        {
+          title: '📝 觀課教師線上議課建議表',
+          desc: '觀課師長掃碼評星與留建議，即時同步至議課回饋牆',
+          url: getPortalShareUrl(true),
+          color: '#facc15'
+        }
+      ];
+
+      grid.innerHTML = items.map((it, idx) => {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(it.url)}`;
+        return `
+          <div class="qr-dispatch-card" style="border-top:3px solid ${it.color};">
+            <strong>${it.title}</strong>
+            <img src="${qrSrc}" alt="${it.title} QR Code" />
+            <span>${it.desc}</span>
+            <div class="btn-row" style="justify-content:center; margin-top:auto;">
+              <button class="btn primary" data-proj-idx="${idx}" type="button" style="padding:5px 10px; font-size:0.76rem;">📱 放大投影</button>
+              <button class="btn outline" data-copy-idx="${idx}" type="button" style="padding:5px 10px; font-size:0.76rem;">🔗 複製</button>
+              <a class="btn outline" href="${it.url}" target="_blank" style="padding:5px 10px; font-size:0.76rem;">🚀 開啟</a>
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-proj-idx]').forEach(btn => {
+        const it = items[Number(btn.dataset.projIdx)];
+        btn.addEventListener('click', () => {
+          openBigQrModal(
+            it.title,
+            gasApiUrl ? '✅ 已自動綁定 Google Sheet！掃碼即可免設定直接上傳作答' : it.desc,
+            it.url
+          );
+        });
+      });
+      grid.querySelectorAll('[data-copy-idx]').forEach(btn => {
+        const it = items[Number(btn.dataset.copyIdx)];
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(it.url).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✅ 已複製';
+            setTimeout(() => { btn.textContent = orig; }, 1400);
+          });
+        });
+      });
+    }
+
+    async function syncAdminFromSheet(showResultBanner = false) {
+      if (!gasApiUrl) {
+        adminStatusPill.className = 'admin-status-pill';
+        adminStatusPill.textContent = '🔴 尚未連線 Google Sheet';
+        adminOpenSheetBtn.style.display = 'none';
+        if (showResultBanner) showAdminBanner('⚠️ 請先貼上您的 Google Apps Script /exec 部署網址！', false);
+        return;
+      }
+      if (!gasApiUrl.startsWith('https://script.google.com/')) {
+        showAdminBanner('⚠️ 網址格式似乎不正確，Google Apps Script 網頁應用程式網址應以 https://script.google.com/ 開頭、/exec 結尾！', false);
+        return;
+      }
+
+      adminStatusPill.className = 'admin-status-pill';
+      adminStatusPill.textContent = '⏳ 正在直連 Google Sheet...';
+      const t0 = performance.now();
+
+      try {
+        const sep = gasApiUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${gasApiUrl}${sep}type=admin_summary&_t=${Date.now()}`, { redirect: 'follow' });
+        const data = await res.json();
+        const ms = Math.round(performance.now() - t0);
+
+        if (data && data.ok && data.counts) {
+          adminData = data;
+          adminDataLoaded = true;
+          if (data.feedback && Array.isArray(data.feedback.feedbacks)) {
+            feedbacks = data.feedback.feedbacks;
+          }
+          adminStatusPill.className = 'admin-status-pill ok';
+          adminStatusPill.textContent = `🟢 已直連《${data.sheetName || 'Google 試算表'}》（${ms}ms）`;
+          if (data.sheetUrl) {
+            adminOpenSheetBtn.href = data.sheetUrl;
+            adminOpenSheetBtn.style.display = 'inline-flex';
+          }
+          adminWizardBox.style.display = 'none';
+          document.getElementById('adminLastSyncText').textContent = `✅ 上次同步時間：${data.updatedAt || new Date().toLocaleTimeString()}（來源：Google 試算表「${data.sheetName || ''}」）`;
+          if (showResultBanner) {
+            showAdminBanner(`🎉 直連成功！已讀取《${data.sheetName}》共 4 張工作表（反應數據 ${data.counts.reaction} 筆、路徑測驗 ${data.counts.pathway} 筆、填圖測驗 ${data.counts.nervous} 筆、議課紀錄 ${data.counts.feedback} 筆）。`, true);
+          }
+          renderAdminDataView();
+          return;
+        }
+
+        // Fallback if user still has an older Code.gs deployed (no admin_summary yet)
+        if (data && data.ok && Array.isArray(data.records)) {
+          adminData.reaction = { records: data.records };
+          adminDataLoaded = true;
+          adminStatusPill.className = 'admin-status-pill ok';
+          adminStatusPill.textContent = `🟢 已連線舊版 Apps Script（${ms}ms）`;
+          showAdminBanner('⚠️ 偵測到您的試算表仍為舊版 Code.gs，已先讀取反應數據；建議點上方「📋 複製完整 Code.gs」重新部署新版，即可解鎖全部 4 張工作表直連與一鍵開啟試算表！', false);
+          renderAdminDataView();
+          return;
+        }
+        throw new Error((data && data.error) || '伺服器回應格式異常');
+      } catch (err) {
+        adminStatusPill.className = 'admin-status-pill';
+        adminStatusPill.textContent = '🔴 連線失敗';
+        showAdminBanner(`❌ 無法連線至 Google Apps Script：${err.message}（請確認部署權限「誰可以存取」已設為「所有人」，且網址以 /exec 結尾）。`, false);
+      }
+    }
+
+    function renderAdminDataView() {
+      const rList = (adminData.reaction && adminData.reaction.records) || [];
+      const pList = (adminData.pathway && adminData.pathway.records) || [];
+      const nList = (adminData.nervous && adminData.nervous.records) || [];
+      const fList = (adminData.feedback && adminData.feedback.feedbacks) || [];
+
+      document.getElementById('ak-reaction').textContent = `${rList.length} 筆`;
+      document.getElementById('ak-pathway').textContent = `${pList.length} 筆`;
+      document.getElementById('aks-pathway').textContent = pList.length ? `平均正確率 ${adminData.pathway.avgAccuracy}%` : '尚無作答';
+      document.getElementById('ak-nervous').textContent = `${nList.length} 筆`;
+      document.getElementById('aks-nervous').textContent = nList.length ? `平均 ${adminData.nervous.avgScore} 分｜含錯題統計` : '尚無作答';
+      document.getElementById('ak-feedback').textContent = `${fList.length} 筆`;
+      if (fList.length && adminData.feedback.dimMeans) {
+        const avgAll = (adminData.feedback.dimMeans.reduce((a,b) => a + b, 0) / 4).toFixed(2);
+        document.getElementById('aks-feedback').textContent = `四維度平均 ${avgAll} ★`;
+      }
+
+      const sumBox = document.getElementById('adminSheetSummaryBox');
+      const wrap = document.getElementById('adminTableWrap');
+
+      if (adminActiveSheet === 'reaction') {
+        const modes = ['ruler', 'visual', 'audio', 'shooting'];
+        const mLbls = { ruler: '📏 實體接尺', visual: '👁️ 視覺變色', audio: '🎧 聽覺聲音', shooting: '🎯 神槍手射擊' };
+        const pills = modes.map(m => {
+          const sub = rList.filter(x => x.mode === m);
+          const avg = sub.length ? (sub.reduce((a, b) => a + Number(b.avg), 0) / sub.length).toFixed(1) + ' ms' : '--';
+          return `<span class="fb-pill" style="font-size:0.82rem; padding:4px 10px;">${mLbls[m]}：${sub.length}人（均 ${avg}）</span>`;
+        }).join('');
+        sumBox.innerHTML = `<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">${pills}<a class="btn outline" href="${buildLabUrl('')}" target="_blank" style="padding:4px 10px; font-size:0.78rem; margin-left:auto;">📊 開啟完整折線圖看板</a></div>`;
+
+        if (!rList.length) {
+          wrap.innerHTML = '<p style="text-align:center; color:var(--muted); padding:18px;">Google Sheet「反應時間數據」目前尚無紀錄。</p>';
+          return;
+        }
+        wrap.innerHTML = `<table class="admin-table"><thead><tr><th>上傳時間</th><th>座號</th><th>姓名</th><th>模式</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>五次平均</th><th>補充</th><th>第5-第1</th></tr></thead><tbody>` +
+          rList.slice(0, 60).map(r => `<tr>
+            <td>${esc(r.timestamp)}</td><td>${esc(r.seat || '-')}</td><td style="font-weight:700; color:#fff;">${esc(r.name)}</td>
+            <td>${esc(r.modeLabel)}</td><td>${r.times[0]}</td><td>${r.times[1]}</td><td>${r.times[2]}</td><td>${r.times[3]}</td><td>${r.times[4]}</td>
+            <td style="font-weight:800; color:#4ade80;">${Number(r.avg).toFixed(1)} ms</td><td style="color:#facc15;">${esc(r.extra || '-')}</td>
+            <td style="color:${r.diff51 <= 0 ? '#4ade80' : '#f87171'}; font-weight:700;">${r.diff51 <= 0 ? r.diff51 : '+' + r.diff51} ms</td>
+          </tr>`).join('') + '</tbody></table>';
+      } else if (adminActiveSheet === 'pathway') {
+        const qNames = ['Q1視覺接尺', 'Q2聽覺聲音', 'Q3神槍手小腦', 'Q4縮手反射'];
+        const qRates = (adminData.pathway && adminData.pathway.qRates) || [0,0,0,0];
+        sumBox.innerHTML = `<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">` +
+          qNames.map((qn, i) => `<span class="fb-pill" style="font-size:0.82rem; padding:4px 10px; border-color:${qRates[i] >= 80 ? '#4ade80' : '#f472b6'}; color:#fff;">${qn} 答對率：<strong>${qRates[i]}%</strong></span>`).join('') +
+          `<a class="btn outline" href="${buildLabUrl('pathway')}" target="_blank" style="padding:4px 10px; font-size:0.78rem; margin-left:auto;">🧠 前往路徑遊戲</a></div>`;
+
+        if (!pList.length) {
+          wrap.innerHTML = '<p style="text-align:center; color:var(--muted); padding:18px;">Google Sheet「神經路徑測驗」目前尚無紀錄。</p>';
+          return;
+        }
+        wrap.innerHTML = `<table class="admin-table"><thead><tr><th>座號</th><th>姓名</th><th>Q1視覺</th><th>Q2聽覺</th><th>Q3小腦</th><th>Q4反射</th><th>答對數</th><th>正確率</th><th>耗時</th><th>迷思診斷</th></tr></thead><tbody>` +
+          pList.slice(0, 60).map(r => {
+            const c = ok => ok ? '<span style="color:#4ade80;font-weight:800;">✅</span>' : '<span style="color:#f87171;font-weight:800;">❌</span>';
+            return `<tr>
+              <td>${esc(r.seat || '-')}</td><td style="font-weight:700; color:#fff;">${esc(r.name)}</td>
+              <td>${c(r.results[0])}</td><td>${c(r.results[1])}</td><td>${c(r.results[2])}</td><td>${c(r.results[3])}</td>
+              <td>${r.correctCount}/4</td><td style="font-weight:800; color:#f472b6;">${r.accuracy}%</td><td>${r.durationSec}s</td>
+              <td class="left" style="color:${r.correctCount===4?'#86efac':'#fca5a5'};">${esc(r.misconception || '-')}</td>
+            </tr>`;
+          }).join('') + '</tbody></table>';
+      } else if (adminActiveSheet === 'nervous') {
+        const wc = (adminData.nervous && adminData.nervous.wrongCounts) || [0,0,0,0,0,0,0,0];
+        const totalN = nList.length || 1;
+        sumBox.innerHTML = `<div style="background:rgba(15,23,42,0.72); border:1px solid rgba(45,212,191,0.3); border-radius:12px; padding:12px 14px;">
+          <strong style="color:#5eead4; font-size:0.88rem; display:block; margin-bottom:8px;">🚨 ①～⑧ 各題錯題人數即時統計（總作答 ${nList.length} 人）</strong>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">` +
+          NS_SHORT_LABELS.map((lbl, i) => {
+            const pct = nList.length ? Math.round((wc[i] / totalN) * 100) : 0;
+            const col = pct >= 30 ? '#f87171' : (pct >= 15 ? '#facc15' : '#4ade80');
+            return `<div style="background:rgba(30,41,59,0.85); border-left:3px solid ${col}; border-radius:8px; padding:6px 8px; font-size:0.8rem;">
+              <div style="display:flex; justify-content:space-between;"><strong>${lbl}</strong><strong style="color:${col};">錯 ${wc[i]} 人</strong></div>
+              <div style="height:5px; background:rgba(255,255,255,0.08); border-radius:99px; margin-top:4px; overflow:hidden;"><div style="width:${pct}%; height:100%; background:${col};"></div></div>
+            </div>`;
+          }).join('') + `</div></div>`;
+
+        if (!nList.length) {
+          wrap.innerHTML = '<p style="text-align:center; color:var(--muted); padding:18px;">Google Sheet「中樞周圍填圖測驗」目前尚無紀錄。</p>';
+          return;
+        }
+        wrap.innerHTML = `<table class="admin-table"><thead><tr><th>座號</th><th>姓名</th><th>①大腦</th><th>②小腦</th><th>③腦幹</th><th>④脊髓</th><th>⑤腦神經</th><th>⑥脊神經</th><th>⑦中樞</th><th>⑧周圍</th><th>錯題數</th><th>得分</th></tr></thead><tbody>` +
+          nList.slice(0, 60).map(r => {
+            const c = ok => ok ? '<span style="color:#4ade80;">✅</span>' : '<span style="color:#f87171;">❌</span>';
+            return `<tr>
+              <td>${esc(r.seat || '-')}</td><td style="font-weight:700; color:#fff;">${esc(r.name)}</td>
+              ${r.results.slice(0,8).map(ok => `<td>${c(ok)}</td>`).join('')}
+              <td style="font-weight:800; color:${r.wrongCount===0?'#4ade80':'#f87171'};">錯 ${r.wrongCount} 題</td>
+              <td style="font-weight:800; color:#2dd4bf;">${Number(r.score).toFixed(0)} 分</td>
+            </tr>`;
+          }).join('') + '</tbody></table>';
+      } else {
+        sumBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.86rem; color:#fde68a;">📝 共收到 <strong>${fList.length} 位</strong>觀課教師回饋</span>
+          <button class="btn amber" type="button" onclick="switchTab('wall')" style="padding:5px 12px; font-size:0.8rem;">📊 切換至議課回饋總覽牆投影</button>
+        </div>`;
+        if (!fList.length) {
+          wrap.innerHTML = '<p style="text-align:center; color:var(--muted); padding:18px;">Google Sheet「議課建議紀錄」目前尚無紀錄。</p>';
+          return;
+        }
+        wrap.innerHTML = `<table class="admin-table"><thead><tr><th>時間</th><th>觀課教師</th><th>學校/領域</th><th>四維度星等</th><th>亮點</th><th>精進建議</th></tr></thead><tbody>` +
+          fList.slice(0, 40).map(f => `<tr>
+            <td>${esc(f.timestamp)}</td><td style="font-weight:700; color:#fff;">${esc(f.teacherName)}</td><td>${esc(f.school || '-')}</td>
+            <td style="color:#facc15; font-weight:700;">${(f.scores || []).join('★ / ')}★</td>
+            <td class="left">${esc(f.highlight || '-')}</td><td class="left">${esc(f.suggestion || '-')}</td>
+          </tr>`).join('') + '</tbody></table>';
+      }
+    }
+
+    // Admin panel event listeners
+    document.getElementById('adminConnectBtn').addEventListener('click', () => {
+      const val = document.getElementById('adminApiInput').value.trim();
+      gasApiUrl = val;
+      localStorage.setItem(STORAGE_API, gasApiUrl);
+      updateQrAndApiUI();
+      syncAdminFromSheet(true);
+    });
+
+    document.getElementById('adminClearApiBtn').addEventListener('click', () => {
+      gasApiUrl = '';
+      localStorage.removeItem(STORAGE_API);
+      adminDataLoaded = false;
+      adminOpenSheetBtn.style.display = 'none';
+      adminWizardBox.style.display = 'block';
+      updateQrAndApiUI();
+      adminStatusPill.className = 'admin-status-pill';
+      adminStatusPill.textContent = '🔴 已斷開 Google Sheet 連線';
+      showAdminBanner('已清除本地儲存的 Apps Script 網址。', true);
+    });
+
+    document.getElementById('adminSyncNowBtn').addEventListener('click', () => syncAdminFromSheet(true));
+
+    document.getElementById('adminAutoSyncBtn').addEventListener('click', (e) => {
+      if (adminAutoTimer) {
+        clearInterval(adminAutoTimer);
+        adminAutoTimer = null;
+        e.target.textContent = '🔄 自動同步：關';
+      } else {
+        if (!gasApiUrl) { showAdminBanner('⚠️ 請先貼上 Apps Script 網址並連線再開啟自動同步！', false); return; }
+        e.target.textContent = '🔄 自動同步：每 10 秒';
+        syncAdminFromSheet(false);
+        adminAutoTimer = setInterval(() => syncAdminFromSheet(false), 10000);
+      }
+    });
+
+    document.getElementById('toggleWizardBtn').addEventListener('click', () => {
+      adminWizardBox.style.display = adminWizardBox.style.display === 'none' ? 'block' : 'none';
+    });
+
+    document.getElementById('copyCodeGsBtn').addEventListener('click', async (e) => {
+      const btn = e.target;
+      const orig = btn.textContent;
+      btn.textContent = '⏳ 讀取中...';
+      try {
+        const res = await fetch('downloads/Code.gs?_t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const code = await res.text();
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '✅ 已複製完整 Code.gs！';
+        showAdminBanner('✅ 已將最新完整 Code.gs 複製到剪貼簿！請至 Google 試算表「擴充功能 → Apps Script」全選貼上並部署為網頁應用程式。', true);
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      } catch (err) {
+        btn.textContent = orig;
+        showAdminBanner('❌ 複製失敗，請改點旁邊「⬇️ 下載 Code.gs」開啟複製：' + err.message, false);
+      }
+    });
+
+    document.getElementById('adminInitSheetsBtn').addEventListener('click', async () => {
+      if (!gasApiUrl) { showAdminBanner('⚠️ 請先貼上 Apps Script 網址再執行遠端初始化！', false); return; }
+      showAdminBanner('⏳ 正在透過 Apps Script 遠端建立/檢查 Google 試算表 4 張工作表...', true);
+      try {
+        const res = await fetch(gasApiUrl, {
+          method: 'POST', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'admin_action', action: 'init_sheets' })
+        });
+        const d = await res.json();
+        if (!d.ok) throw new Error(d.error || '初始化失敗');
+        showAdminBanner(d.message || '✅ 4 張工作表已建立完成！', true);
+        syncAdminFromSheet(false);
+      } catch (err) {
+        showAdminBanner('❌ 遠端初始化失敗（請確認已部署最新版 Code.gs）：' + err.message, false);
+      }
+    });
+
+    document.querySelectorAll('#adminSheetKpis .admin-kpi').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#adminSheetKpis .admin-kpi').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        adminActiveSheet = card.dataset.sheet;
+        renderAdminDataView();
+      });
+    });
+
+    document.querySelectorAll('[data-clear-target]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = btn.dataset.clearTarget;
+        const names = { reaction: '反應時間數據', pathway: '神經路徑測驗', nervous: '中樞周圍填圖測驗', feedback: '議課建議紀錄' };
+        if (!gasApiUrl) { showAdminBanner('⚠️ 尚未連線至 Google Apps Script！', false); return; }
+        if (!confirm(`⚠️ 確定要清空 Google 試算表中的【${names[target]}】所有資料列嗎？（此操作無法復原，標題列會保留）`)) return;
+        try {
+          const res = await fetch(gasApiUrl, {
+            method: 'POST', redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ type: 'admin_action', action: 'clear_sheet', target, confirm: 'CLEAR' })
+          });
+          const d = await res.json();
+          if (!d.ok) throw new Error(d.error || '清空失敗');
+          showAdminBanner(d.message || `🧹 已清空「${names[target]}」！`, true);
+          syncAdminFromSheet(false);
+        } catch (err) {
+          showAdminBanner('❌ 遠端清空失敗：' + err.message, false);
+        }
+      });
+    });
+
+    document.getElementById('adminDemoPreviewBtn').addEventListener('click', () => {
+      adminData = {
+        sheetName: '示範試算表_701班公開授課雲端',
+        sheetUrl: '',
+        updatedAt: '示範預覽',
+        reaction: {
+          records: [
+            { timestamp: '10:25', seat: '01號', name: '陳品睿', mode: 'ruler', modeLabel: '實體接尺', times: [242,226,214,202,190], avg: 214.8, diff51: -52, extra: '22.6cm' },
+            { timestamp: '10:28', seat: '02號', name: '林宥廷', mode: 'visual', modeLabel: '視覺變色', times: [265,248,236,225,212], avg: 237.2, diff51: -53, extra: '-' },
+            { timestamp: '10:30', seat: '03號', name: '黃語彤', mode: 'audio', modeLabel: '聽覺聲音', times: [204,192,185,176,168], avg: 185.0, diff51: -36, extra: '-' },
+            { timestamp: '10:33', seat: '04號', name: '張子軒', mode: 'shooting', modeLabel: '射擊標靶', times: [398,372,356,341,329], avg: 359.2, diff51: -69, extra: '9.2環' }
+          ]
+        },
+        pathway: {
+          avgAccuracy: 81.3,
+          qRates: [90, 95, 75, 65],
+          records: [
+            { seat: '01號', name: '陳品睿', results: [true, true, true, true], correctCount: 4, accuracy: 100, durationSec: 44, misconception: '✨ 觀念完全正確' },
+            { seat: '02號', name: '林宥廷', results: [true, true, true, false], correctCount: 3, accuracy: 75, durationSec: 52, misconception: 'Q4反射題誤放入「大腦」' },
+            { seat: '03號', name: '黃語彤', results: [true, true, false, true], correctCount: 3, accuracy: 75, durationSec: 48, misconception: 'Q3小腦排在脊髓之後' }
+          ]
+        },
+        nervous: {
+          avgScore: 81.3,
+          wrongCounts: [1, 2, 3, 6, 9, 8, 5, 5],
+          records: [
+            { seat: '01號', name: '陳品睿', results: [true,true,true,true,true,true,true,true], correctCount: 8, wrongCount: 0, score: 100 },
+            { seat: '02號', name: '林宥廷', results: [true,true,true,false,false,false,true,true], correctCount: 5, wrongCount: 3, score: 62.5 },
+            { seat: '03號', name: '黃語彤', results: [true,true,true,true,false,true,false,false], correctCount: 5, wrongCount: 3, score: 62.5 }
+          ]
+        },
+        feedback: {
+          dimMeans: [5.0, 5.0, 4.7, 5.0],
+          feedbacks: [
+            { timestamp: '10:55', teacherName: '王雅婷 老師', school: '自然領域', scores: [5,5,5,5], highlight: '六合一實驗室直連試算表與錯題人數統計讓課堂診斷超即時！', suggestion: '可將神槍手射擊與小腦協調連結再加強口頭引導。' }
+          ]
+        }
+      };
+      document.getElementById('adminLastSyncText').textContent = '🧪 目前顯示為「後台示範預覽資料」，貼上您的 Apps Script 網址即可切換為真實 Google Sheet 即時數據！';
+      renderAdminDataView();
+    });
+
     initSettings();
+    renderQrDispatchCards();
   </script>
 </body>
 </html>
